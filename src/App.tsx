@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { JsonRpcProvider, formatEther } from 'ethers'
 import './App.css'
 
-// Arkeo-powered and fallback RPCs
+// Arkeo-powered and fallback RPCs — Multi-provider support
 const CHAINS = {
   thorchain: {
     name: 'THORChain',
@@ -12,14 +12,16 @@ const CHAINS = {
     symbol: 'RUNE',
     color: '#23DCC8',
     arkeo: false, // No THORChain provider on Arkeo yet
+    providers: [],
   },
   ethereum: {
     name: 'Ethereum',
     type: 'evm',
-    rpc: 'https://eth.llamarpc.com',
+    rpc: 'http://arkeo.dc01.0xfury.io:3636/eth-mainnet-fullnode',
     symbol: 'ETH',
     color: '#627EEA',
-    arkeo: false,
+    arkeo: true,
+    providers: ['0xFury', 'InnovationTheory'],
   },
   base: {
     name: 'Base',
@@ -28,6 +30,7 @@ const CHAINS = {
     symbol: 'ETH',
     color: '#0052FF',
     arkeo: true,
+    providers: ['Liquify', '0xFury', 'InnovationTheory'],
   },
   bsc: {
     name: 'BNB Chain',
@@ -36,6 +39,25 @@ const CHAINS = {
     symbol: 'BNB',
     color: '#F0B90B',
     arkeo: true,
+    providers: ['Liquify'],
+  },
+  polygon: {
+    name: 'Polygon',
+    type: 'evm',
+    rpc: 'https://arkeo-provider.liquify.com/polygon-mainnet-fullnode',
+    symbol: 'MATIC',
+    color: '#8247E5',
+    arkeo: true,
+    providers: ['Liquify'],
+  },
+  arbitrum: {
+    name: 'Arbitrum',
+    type: 'evm',
+    rpc: 'http://135.181.18.66:3636/arbitrum-mainnet-fullnode',
+    symbol: 'ETH',
+    color: '#28A0F0',
+    arkeo: true,
+    providers: ['Everstake'],
   },
 }
 
@@ -188,10 +210,10 @@ function App() {
             <span className="logo-text">ShapeShift <span className="accent">via Arkeo</span></span>
           </div>
           <div className="header-right">
-            <a href="https://rbechtold69.github.io/arkeo-data-engine-v2/" target="_blank" rel="noopener" className="marketplace-link">
+            <a href="https://arkeomarketplace.com" target="_blank" rel="noopener" className="marketplace-link">
               ← Marketplace
             </a>
-            <a href="https://rbechtold69.github.io/swap-thorchain-arkeo/swap/" target="_blank" rel="noopener" className="swap-link">
+            <a href="https://swap.arkeomarketplace.com/swap" target="_blank" rel="noopener" className="swap-link">
               THORChain Swap →
             </a>
           </div>
@@ -335,7 +357,7 @@ function App() {
       <footer className="footer">
         <p>
           Multi-chain DeFi data via{' '}
-          <a href="https://rbechtold69.github.io/arkeo-data-engine-v2/" target="_blank" rel="noopener">Arkeo Network</a>
+          <a href="https://arkeomarketplace.com" target="_blank" rel="noopener">Arkeo Network</a>
           {' '}— Decentralized marketplace for blockchain data and interaction
         </p>
         <p className="footer-sub">
