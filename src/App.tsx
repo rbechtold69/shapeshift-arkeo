@@ -17,7 +17,7 @@ const CHAINS = {
   ethereum: {
     name: 'Ethereum',
     type: 'evm',
-    rpc: 'http://arkeo.dc01.0xfury.io:3636/eth-mainnet-fullnode',
+    rpc: 'https://rpc.arkeomarketplace.com/oxfury/eth-mainnet-fullnode',
     symbol: 'ETH',
     color: '#627EEA',
     arkeo: true,
@@ -53,7 +53,7 @@ const CHAINS = {
   arbitrum: {
     name: 'Arbitrum',
     type: 'evm',
-    rpc: 'http://135.181.18.66:3636/arbitrum-mainnet-fullnode',
+    rpc: 'https://rpc.arkeomarketplace.com/everstake/arbitrum-mainnet-fullnode',
     symbol: 'ETH',
     color: '#28A0F0',
     arkeo: true,
