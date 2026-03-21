@@ -26,7 +26,7 @@ const CHAINS = {
   base: {
     name: 'Base',
     type: 'evm',
-    rpc: 'https://arkeo-provider.liquify.com/base-mainnet-fullnode',
+    rpc: 'https://rpc.arkeomarketplace.com/liquify/base-mainnet-fullnode',
     symbol: 'ETH',
     color: '#0052FF',
     arkeo: true,
@@ -35,7 +35,7 @@ const CHAINS = {
   bsc: {
     name: 'BNB Chain',
     type: 'evm',
-    rpc: 'https://arkeo-provider.liquify.com/bsc-mainnet-fullnode',
+    rpc: 'https://rpc.arkeomarketplace.com/liquify/bsc-mainnet-fullnode',
     symbol: 'BNB',
     color: '#F0B90B',
     arkeo: true,
@@ -44,7 +44,7 @@ const CHAINS = {
   polygon: {
     name: 'Polygon',
     type: 'evm',
-    rpc: 'https://arkeo-provider.liquify.com/polygon-mainnet-fullnode',
+    rpc: 'https://rpc.arkeomarketplace.com/liquify/polygon-mainnet-fullnode',
     symbol: 'MATIC',
     color: '#8247E5',
     arkeo: true,
